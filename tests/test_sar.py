@@ -55,7 +55,7 @@ def server(tmp_path, monkeypatch):
 
 def test_substructure_returns_ids_and_sorts(server):
     r = server.substructure_search(smarts=CORE, limit=2)
-    assert r["n_total"] == 5 and len(r["results"]) == 2
+    assert r["n_records"] == 5 and len(r["results"]) == 2
     assert r["results"][0]["pactivity"] == 7.9
     assert all(x["compound_id"] and x["assay_id"] for x in r["results"])
 
@@ -103,6 +103,15 @@ def test_compound_detail(server):
     assert r["compound_id"] == "C3" and len(r["measurements"]) == 2
     assert {m["assay_id"] for m in r["measurements"]} == {"A1", "A2"}
     assert server.compound_detail(compound_id="NOPE")["error"]
+
+
+def test_dataset_overview_counts_and_extremes_carry_ids(server):
+    o = server.dataset_overview()
+    assert (o["n_records"], o["n_compounds"], o["n_assays"]) == (6, 5, 2)
+    assert o["n_assays_with_2plus_compounds"] == 2          # A1 has 4 compounds, A2 has 2
+    assert o["pactivity_min"] == {"pactivity": 4.0, "compound_id": "C5", "assay_id": "A1"}
+    assert o["pactivity_max"] == {"pactivity": 7.9, "compound_id": "C3", "assay_id": "A1"}
+    assert sum(o["standard_types"].values()) == 6
 
 
 def test_cache_hit_and_version_key(server, tmp_path):

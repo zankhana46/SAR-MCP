@@ -78,8 +78,9 @@ def child(path):
         t = time.time()
         r = fn()
         out[name] = round(time.time() - t, 3)
-        if "n_total" in r:
-            out[name + " n_total"] = r["n_total"]
+        for key in ("n_total", "n_records"):
+            if key in r:
+                out[f"{name} {key}"] = r[key]
     out["peak_rss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20, 0)  # bytes on macOS
     print(json.dumps(out))
 

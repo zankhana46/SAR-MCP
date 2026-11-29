@@ -9,7 +9,7 @@ from pathlib import Path
 CACHE_DIR = Path(os.environ.get("SAR_CACHE_DIR", Path(__file__).parent / ".cache"))
 
 
-CACHE_VERSION = "4"  # bump when a tool output format or logic changes (v4: mmp.py engine)
+CACHE_VERSION = "6"  # bump when a tool output format or logic changes (v6: dataset_overview added)
 
 
 def args_hash(args: dict, fingerprint: str = "") -> str:

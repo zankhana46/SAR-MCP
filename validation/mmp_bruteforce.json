@@ -1,0 +1,65 @@
+{
+ "quinazoline": {
+  "engine_pairs": 21422,
+  "bruteforce_pairs": 21422,
+  "both": 21422,
+  "engine_only": 0,
+  "bruteforce_only": 0,
+  "engine_top": [
+   "CHEMBL4033253",
+   "CHEMBL4073263",
+   "CHEMBL4075886",
+   3.63
+  ],
+  "bruteforce_top": [
+   "CHEMBL4033253",
+   "CHEMBL4073263",
+   "CHEMBL4075886",
+   3.63
+  ],
+  "bruteforce_only_examples": [],
+  "engine_only_examples": []
+ },
+ "quinoline": {
+  "engine_pairs": 1541,
+  "bruteforce_pairs": 1541,
+  "both": 1541,
+  "engine_only": 0,
+  "bruteforce_only": 0,
+  "engine_top": [
+   "CHEMBL1244602",
+   "CHEMBL272824",
+   "CHEMBL406914",
+   3.88
+  ],
+  "bruteforce_top": [
+   "CHEMBL1244602",
+   "CHEMBL406914",
+   "CHEMBL411630",
+   3.88
+  ],
+  "bruteforce_only_examples": [],
+  "engine_only_examples": []
+ },
+ "indole": {
+  "engine_pairs": 2326,
+  "bruteforce_pairs": 2326,
+  "both": 2326,
+  "engine_only": 0,
+  "bruteforce_only": 0,
+  "engine_top": [
+   "CHEMBL957977",
+   "CHEMBL201511",
+   "CHEMBL521201",
+   3.64
+  ],
+  "bruteforce_top": [
+   "CHEMBL957977",
+   "CHEMBL201511",
+   "CHEMBL521201",
+   3.64
+  ],
+  "bruteforce_only_examples": [],
+  "engine_only_examples": []
+ }
+}

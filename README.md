@@ -4,7 +4,7 @@ An MCP server that lets an LLM client (Claude Code, Claude Desktop, etc.) answer
 questions over **your own** assay data, with every number traceable to a compound and an assay.
 
 - **Local and offline at query time.** Runs over stdio on your machine; compound structures never leave it.
-- **Three tools:** substructure search, matched molecular pairs, compound detail.
+- **Four tools:** substructure search, matched molecular pairs, compound detail, dataset overview.
 - **No bare numbers.** Every value is returned with its `compound_id` and `assay_id`.
 - **Same-assay only.** Matched-pair deltas are never computed across assays (inter-assay noise ~0.3-0.5 log).
 - **Cached.** Results are stored on disk keyed by (tool, args, data fingerprint, code version).
@@ -18,6 +18,8 @@ tools; every number comes back with its compound and assay id.
 ![Substructure search: 1,568 records contain the quinazoline pattern](docs/demo-substructure.png)
 
 ![Matched pairs: top indole pair, CHEMBL201511 vs CHEMBL521201 in assay CHEMBL957977, delta -3.64](docs/demo-matched-pairs.png)
+
+![Dataset overview: 7,608 compounds, 930 assays, IC50 and Ki records, pActivity range](docs/demo-overview.png)
 
 ## Setup
 
@@ -55,9 +57,10 @@ files are rejected so activities from different targets can never be compared by
 
 | Tool | Returns |
 |---|---|
-| `substructure_search(smarts, limit=50)` | `{n_total, results:[{compound_id, assay_id, smiles, pactivity, standard_type}]}` by pActivity desc |
+| `substructure_search(smarts, limit=50)` | `{n_records, results:[{compound_id, assay_id, smiles, pactivity, standard_type}]}` by pActivity desc. `n_records` counts compound x assay rows, not compounds. The ranking is global across assays, so it is a retrieval aid, not a potency comparison |
 | `matched_pairs(smarts_core, max_heavy_atom_delta=3)` | `{n_total, pairs:[{assay_id, a, b, transformation, context, delta_pactivity, heavy_atom_delta}]}` top 25 by abs delta |
 | `compound_detail(compound_id)` | structure, InChIKey, all measurements (assay_id, assay type, raw value + units, pActivity, source_ref) |
+| `dataset_overview()` | targets, record / compound / assay / document counts, endpoint and assay types, pActivity min / median / max (extremes with their compound_id and assay_id). Lets the model check scope before searching |
 
 Matched pairs: single acyclic-bond cut; the core SMARTS must lie wholly in the shared context; `delta = b - a`.
 Ring changes and multi-cut transformations are not found (see REPORT.md).
@@ -85,8 +88,9 @@ reads a project-level `.mcp.json` with the same block: copy `.mcp.json.example` 
 
 ## Tests and evals
 ```bash
-uv run --extra dev pytest -q                    # 11 tests (pairs, units, schema, cache, importer round trip)
-uv run evals/build_questions.py                 # regenerate 19 eval questions (ground truth from raw data)
+uv run --extra dev pytest -q                    # 18 tests (pairs, units, schema, cache, importer round trip, grader)
+uv run validation/mmp_bruteforce.py             # independent re-derivation of the matched pairs for the eval cores (~40 s)
+uv run evals/build_questions.py                 # regenerate 25 eval questions (ground truth from raw data)
 uv run evals/run_evals.py --answers evals/answers.json    # grade answers offline, free
 uv run --extra evals evals/run_evals.py --run --limit 3   # PAID: Claude answers via the tools, then grades
 uv run bench/scale.py 10000 50000 100000        # speed / memory on synthetic data

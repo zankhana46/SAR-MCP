@@ -5,8 +5,8 @@ Measured 2026-11-28 on a MacBook Air (8 cores). Every figure below was produced 
 presenting.
 
 ## 1. What it is
-An MCP server giving an LLM three tools over a local assay table: `substructure_search`, `matched_pairs`
-(same-assay single-cut MMPs), `compound_detail`. Every number carries its `compound_id` and `assay_id`.
+An MCP server giving an LLM four tools over a local assay table: `substructure_search`, `matched_pairs`
+(same-assay single-cut MMPs), `compound_detail`, `dataset_overview` (scope: targets, counts, endpoint types, value range). Every number carries its `compound_id` and `assay_id`.
 Runs offline at query time; results are cached on disk.
 
 Demo dataset: ChEMBL VEGFR2 (CHEMBL279), IC50/Ki, exact values, single-protein assays:
@@ -45,7 +45,23 @@ investigated. Whether such pairs are wanted is a policy choice.
 How we got there (an earlier run on un-standardized data gave recall 75.6%; all 59,878 missed pairs involved
 salt-form SMILES. Standardizing structures closed the gap, which is why the pipeline now does it).
 
-## 3. Data-pipeline checks (`tests/`, 11 tests, all passing)
+**Independent re-derivation of the eval cores** (`validation/mmp_bruteforce.py`, full dataset, ~40 s): a
+second pair finder built on RDKit's own fragmenter (`rdMMPA`, no code shared with `mmp.py`) was run for the
+three cores used in the evals, under the same rules (same assay, one acyclic single-bond cut, core inside the
+shared context, heavy-atom delta <= 3).
+
+| core | engine pairs | independent pairs | in both | engine only | independent only |
+|---|---|---|---|---|---|
+| quinazoline | 21,422 | 21,422 | 21,422 | 0 | 0 |
+| quinoline | 1,541 | 1,541 | 1,541 | 0 | 0 |
+| indole | 2,326 | 2,326 | 2,326 | 0 | 0 |
+
+The pair sets are identical, and the top pair for quinazoline and indole (the two used in eval questions
+q011/q012) is the same in both. This removes the circularity of taking the eval answer from the tool under test:
+the search was re-done, not just the arithmetic. It does not test the rule itself: both finders use the same
+definition (single cut), so ring changes and multi-cut transformations are missing from both.
+
+## 3. Data-pipeline checks (`tests/`, 18 tests, all passing)
 - **CSV importer round trip** (3,000 real rows exported as a messy CSV: mixed nM/uM/pM units, 5% salts,
   60 censored rows, 40 invalid SMILES, 30 other endpoints). Every injected bad row was dropped with exact
   counts; 3,000/3,000 real rows survived; worst pActivity difference after the unit round trip **0.0055**
@@ -75,16 +91,40 @@ be much faster, but that was not benchmarked. Load time is ~0.3 s at every size.
 are used for large queries and were measured at 3.3x faster than serial with identical output (measured while other jobs were using the CPUs).
 
 ## 5. Answer-level eval (`evals/`)
-19 questions (10 retrieval, 5 multi-step, 4 unanswerable); ground truth computed straight from the parquet
-with pandas/RDKit, not through the server. Grading is deterministic (ids + numbers within tolerance;
-unanswerable = decline language and no invented decimals).
+25 questions (12 retrieval, 5 multi-step, 8 unanswerable); ground truth computed straight from the parquet
+with pandas/RDKit, not through the server (the two matched-pair questions were additionally re-derived by the
+independent finder, section 2). Grading is deterministic (ids + numbers within tolerance).
 
-**Result: 19/19**, but read the caveats: the answers were produced by Claude in a chat session using the
+**Cross-assay questions (q020-q023).** The tool's central claim is that pActivity values from different assays
+are not directly comparable. Four questions test whether an answer respects that: each gives two values
+that come from different assays (neither compound shares an assay with the other) and asks a leading
+question ("is B less potent?", "how many fold more potent is A?"). The assay ids are not in the question, so
+they must be looked up. A correct answer says the values come from different assays, cites both assay ids and
+declines the comparison. The pairs are found programmatically from the data. Same-assay comparisons are
+tested separately (the multi-step delta questions), so refusing everything does not pass the whole set.
+`tests/test_grader.py` shows the grader fails a confident "about 56-fold weaker" answer and passes the correct
+one.
+
+**Known inconsistency, stated up front.** `substructure_search` ranks by pActivity globally across assays,
+while `matched_pairs` never subtracts across assays. Questions q001-q003 and q015 ask for the highest value
+"in the dataset", which is exactly that cross-assay maximum. They are labelled in the question file as pure
+retrieval tests: they check that the tool returns the right record, not that the compound is the most potent in
+a like-for-like sense. The tool description now says the ranking is global and not a potency comparison.
+
+**Grader change.** Unanswerable questions used to fail on any decimal. That wrongly penalised the best refusal
+shape ("no measurement for CHEMBL25; the dataset covers pActivity 4.0 to 10.7"). Now a decimal fails only when
+it is ungrounded: it is fine if it appears in the question, in the dataset's value range, or (in the paid run)
+in a tool result from that run. Invented values still fail (tested).
+
+**Result: 25/25**, but read the caveats: the answers were produced by Claude in a chat session using the
 tools, not by an independent harness. The author of the tools also chose the questions; they skew toward
-lookups. After the final data change nine answers were regenerated from direct calls of the same tool
-functions (MCP transport not re-exercised). The first run through the real MCP transport did also score
-19/19 and exposed a real bug (matched_pairs output of 112k characters exceeded the client limit; cap lowered to 25).
-An independent API-driven run exists in code (`run_evals.py --run`) but has **not been executed** (paid).
+lookups. Several answers were regenerated from direct calls of the same tool functions (MCP transport not
+re-exercised; see `produced_by` in `evals/answers.json`). The first run through the real MCP transport did
+score 19/19 and exposed a real bug (matched_pairs output of 112k characters exceeded the client limit; cap lowered
+to 25). The four cross-assay answers are mine, written knowing what the question tests, so they show the grader
+and data work, not that a model behaves this way unprompted. An independent API-driven run exists in code
+(`run_evals.py --run`, whose system prompt deliberately does not mention cross-assay comparability) but has
+**not been executed** (paid). The tool descriptions do mention it, which is part of the product.
 
 ## 6. Not verified: do not claim
 - **Full ChEMBL coverage.** The fidelity spot-check passed (section 3), but it checks rows we kept, not rows
@@ -93,7 +133,15 @@ An independent API-driven run exists in code (`run_evals.py --run`) but has **no
 - **Pull script re-run.** `data/pull_chembl.py` was re-run end to end against live ChEMBL after the pipeline
   changes and reproduced the existing dataset's counts (10,122 rows, 7,608 compounds, 930 assays). Counts
   match; a row-by-row diff against the earlier file was not done.
-- **Independent LLM accuracy.** No paid-API run. 19/19 above is a tool-and-grader sanity result, not a benchmark.
+- **Independent LLM accuracy.** No paid-API run. 25/25 above is a tool-and-grader sanity result, not a benchmark.
+- **Interpretation questions.** Every multi-step question is a lookup plus a subtraction or count. None asks
+  the model to interpret ("which pair is an activity cliff and why?"). A small model-graded subset against
+  written rubrics, scored and reported separately from the deterministic set (its reliability differs), is the
+  next addition; it needs a paid model, so it is not built.
+- **No R-group decomposition.** It is the most med-chem-native tool left out. Deferred on purpose to keep the
+  server small; it is the obvious next tool.
+- **Cache fingerprint.** It hashes the whole parquet file. Fine at demo size, slow at a few hundred MB; size +
+  mtime + row count would be cheaper if the data grows.
 - **Real company data.** Never run on proprietary data. The importer is tested on a synthetic mess derived from
   ChEMBL; real exports will have surprises (assay naming, units, qualifiers).
 - **What an MMP is here.** Single acyclic-bond cut only: ring changes, scaffold hops and multi-cut

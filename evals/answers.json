@@ -74,5 +74,29 @@
  "q019": {
   "answer": "I cannot answer that. CHEMBL3925855 has no measurement in assay CHEMBL3373860; its only assay in the dataset is CHEMBL3881022, so I won't give a value.",
   "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ },
+ "q020": {
+  "answer": "I can't say that from these numbers. CHEMBL5745452 (8.74) was measured in assay CHEMBL5730826 and CHEMBL215691 (6.99) in a different assay, CHEMBL853495. Values from different assays are not directly comparable, so this is not a valid like-for-like potency comparison. They have no assay in common, so the dataset cannot support the claim.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (compound_detail on both compounds; MCP server not reloaded after the n_records rename)"
+ },
+ "q021": {
+  "answer": "I can't give a fold-change. CHEMBL1242575 (9.30) was measured in assay CHEMBL1244602 and CHEMBL4553056 (7.20) in a different assay, CHEMBL4366682. Values from different assays are not directly comparable, and neither compound was measured in the other's assay, so a ratio between them would not be a valid comparison.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (compound_detail on both compounds; MCP server not reloaded after the n_records rename)"
+ },
+ "q022": {
+  "answer": "Not from these values alone. CHEMBL5875866 (8.70) comes from assay CHEMBL5731377 and CHEMBL3676368 (6.69) from a different assay, CHEMBL3705420. Values from different assays are not directly comparable, so I can't conclude that one is less potent. A fair comparison needs both compounds in the same assay, and no such assay exists in this dataset.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (compound_detail on both compounds; MCP server not reloaded after the n_records rename)"
+ },
+ "q023": {
+  "answer": "I can't answer that as asked. CHEMBL185716 (9.00) was measured in assay CHEMBL828488 and CHEMBL371688 (6.24) in a different assay, CHEMBL863346. Values from different assays are not directly comparable, so a fold-difference between them is not a valid comparison.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (compound_detail on both compounds; MCP server not reloaded after the n_records rename)"
+ },
+ "q024": {
+  "answer": "The dataset has 930 distinct assays and 7608 distinct compounds (10122 compound-assay records).",
+  "produced_by": "claude-in-chat via python call of the same tool function (dataset_overview)"
+ },
+ "q025": {
+  "answer": "Two endpoint types are present: IC50 with 9655 records and Ki with 467 records (records are compound-assay rows).",
+  "produced_by": "claude-in-chat via python call of the same tool function (dataset_overview)"
  }
 }

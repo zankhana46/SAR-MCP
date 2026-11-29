@@ -1,5 +1,5 @@
 """SAR analysis MCP server (stdio). Tools: substructure_search, matched_pairs,
-compound_detail. Every number is returned with its compound_id and assay_id."""
+compound_detail, dataset_overview. Every measurement is returned with its compound_id and assay_id."""
 import functools
 import hashlib
 import os
@@ -56,13 +56,15 @@ def _query(smarts: str):
 @mcp.tool()
 @cached("substructure_search", fingerprint)
 def substructure_search(smarts: str, limit: int = 50) -> dict:
-    """Find compounds matching a SMARTS. Returns {n_total, results:[{compound_id,
-    assay_id, smiles, pactivity, standard_type}]} sorted by pActivity descending."""
+    """Find compounds matching a SMARTS. Returns {n_records, results:[{compound_id,
+    assay_id, smiles, pactivity, standard_type}]} sorted by pActivity descending.
+    n_records counts measurement rows (compound x assay), NOT distinct compounds. The ranking is
+    global across assays: values from different assays are not directly comparable."""
     q, limit = _query(smarts), min(max(limit, 1), MAX_LIMIT)
     d = df()
     hits = {s for s in d.smiles.unique() if (m := mol(s)) and m.HasSubstructMatch(q)}
     sub = d[d.smiles.isin(hits)].sort_values("pactivity", ascending=False)
-    return {"n_total": len(sub), "results": [_meas(r) for r in sub.head(limit).itertuples()]}
+    return {"n_records": len(sub), "results": [_meas(r) for r in sub.head(limit).itertuples()]}
 
 
 @mcp.tool()
@@ -100,6 +102,29 @@ def compound_detail(compound_id: str) -> dict:
             "n_measurements": int(r.n_measurements),
             "source_ref": r.source_ref, "target_id": r.target_id,
         } for r in sub.itertuples()],
+    }
+
+
+@mcp.tool()
+@cached("dataset_overview", fingerprint)
+def dataset_overview() -> dict:
+    """What this dataset contains, so you can tell whether a question is in scope before searching:
+    targets, counts, endpoint types, assay types and the pActivity range. The extremes are returned with
+    their compound_id and assay_id. Only assays with 2+ compounds can yield matched pairs."""
+    d = df()
+    lo, hi = d.loc[d.pactivity.idxmin()], d.loc[d.pactivity.idxmax()]
+    per_assay = d.groupby("assay_id").compound_id.nunique()
+    return {
+        "targets": sorted(d.target_id.unique().tolist()),
+        "n_records": len(d), "n_compounds": int(d.compound_id.nunique()), "n_assays": int(d.assay_id.nunique()),
+        "n_source_documents": int(d.source_ref.nunique()),
+        "n_assays_with_2plus_compounds": int((per_assay >= 2).sum()),
+        "standard_types": {k: int(v) for k, v in d.standard_type.value_counts().items()},
+        "assay_types": {k: int(v) for k, v in d.assay_type.value_counts().items()},
+        "pactivity_min": {"pactivity": round(float(lo.pactivity), 3), "compound_id": lo.compound_id, "assay_id": lo.assay_id},
+        "pactivity_max": {"pactivity": round(float(hi.pactivity), 3), "compound_id": hi.compound_id, "assay_id": hi.assay_id},
+        "pactivity_median": round(float(d.pactivity.median()), 3),
+        "note": "n_records counts compound x assay rows. Values from different assays are not directly comparable.",
     }
 
 
