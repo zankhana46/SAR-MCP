@@ -1,0 +1,81 @@
+{
+ "subset_rows": 2879,
+ "subset_compounds": 2205,
+ "assays": 15,
+ "mmpdb_pairs": 239623,
+ "mine_pairs": 241141,
+ "intersection": 239623,
+ "recall_vs_mmpdb": 1.0,
+ "precision_vs_mmpdb": 0.9937049278223115,
+ "mmpdb_only": 0,
+ "mine_only": 1518,
+ "examples_mmpdb_only": [],
+ "examples_mine_only": [
+  {
+   "key": [
+    "CHEMBL3880341",
+    "CHEMBL3889493",
+    "CHEMBL3921441"
+   ],
+   "detail": [
+    "*Oc1cc(OC)cc(N(CC2CC2)c2ccc3ncc(-c4cnn(CC(O)CO)c4)nc3c2)c1>>*n1cc(-c2cnc3ccc(N(CCCO)c4cc(OC([2H])([2H])[2H])cc(OC([2H])([2H])[2H])c4)cc3n2)cn1",
+    "*C"
+   ]
+  },
+  {
+   "key": [
+    "CHEMBL3880341",
+    "CHEMBL3889493",
+    "CHEMBL3925081"
+   ],
+   "detail": [
+    "*c1cc(OC)cc(N(CC2CC2)c2ccc3ncc(-c4cnn(CC(O)CO)c4)nc3c2)c1>>*c1cc(OC([2H])([2H])[2H])cc(N(CCO)c2ccc3ncc(-c4cnn(C)c4)nc3c2)c1",
+    "*OC"
+   ]
+  },
+  {
+   "key": [
+    "CHEMBL3880341",
+    "CHEMBL3889493",
+    "CHEMBL3955745"
+   ],
+   "detail": [
+    "*Oc1cc(OC)cc(N(CC2CC2)c2ccc3ncc(-c4cnn(CC(O)CO)c4)nc3c2)c1>>*n1cc(-c2cnc3ccc(N(CCN)c4cc(F)cc(OC([2H])([2H])[2H])c4)cc3n2)cn1",
+    "*C"
+   ]
+  },
+  {
+   "key": [
+    "CHEMBL3880341",
+    "CHEMBL3889493",
+    "CHEMBL3975791"
+   ],
+   "detail": [
+    "*c1cc(OC)cc(N(CC2CC2)c2ccc3ncc(-c4cnn(CC(O)CO)c4)nc3c2)c1>>*c1cc(OC([2H])([2H])[2H])cc(N(CCNC(C)C)c2ccc3ncc(-c4cnn(C)c4)nc3c2)c1",
+    "*OC"
+   ]
+  },
+  {
+   "key": [
+    "CHEMBL3880341",
+    "CHEMBL3889493",
+    "CHEMBL3981418"
+   ],
+   "detail": [
+    "*c1cc(OC)cc(N(CC2CC2)c2ccc3ncc(-c4cnn(CC(O)CO)c4)nc3c2)c1>>*c1cc(OC([2H])([2H])[2H])cc(N(CCNC(C)C)c2ccc3ncc(-c4cn[nH]c4)nc3c2)c1",
+    "*OC"
+   ]
+  },
+  {
+   "key": [
+    "CHEMBL3880341",
+    "CHEMBL3889604",
+    "CHEMBL3981418"
+   ],
+   "detail": [
+    "*c1cc(OC)cc(N(CCCc2ncccn2)c2ccc3ncc(-c4cnn(C)c4)nc3c2)c1>>*c1cc(OC([2H])([2H])[2H])cc(N(CCNC(C)C)c2ccc3ncc(-c4cn[nH]c4)nc3c2)c1",
+    "*OC"
+   ]
+  }
+ ]
+}

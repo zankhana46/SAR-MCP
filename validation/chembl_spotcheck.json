@@ -1,0 +1,25 @@
+{
+ "n_sampled": 100,
+ "budget_exhausted": false,
+ "seed": 0,
+ "n_checked": 100,
+ "api_failures": [],
+ "matches_out_of_checked": {
+  "value_match": 100,
+  "doc_match": 100,
+  "type_match": 100,
+  "confidence9": 100,
+  "target_ok": 100
+ },
+ "all_three_match": 100,
+ "mismatches": [],
+ "totals": {
+  "chembl_rows_all": 14210,
+  "chembl_rows_no_validity_flag": 14210,
+  "chembl_assays_conf9": 2000,
+  "chembl_assays_any_confidence": 2515,
+  "our_rows_after_dedupe": 10122,
+  "our_rows_before_dedupe": 10296,
+  "our_assays": 930
+ }
+}

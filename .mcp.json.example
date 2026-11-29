@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sar": {
+      "command": "uv",
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/SAR-MCP", "server.py"],
+      "env": {"SAR_DATA": "/ABSOLUTE/PATH/TO/SAR-MCP/data/CHEMBL279.parquet"}
+    }
+  }
+}

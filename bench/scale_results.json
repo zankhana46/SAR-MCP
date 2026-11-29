@@ -1,0 +1,38 @@
+[
+ {
+  "rows": 10000,
+  "load_s": 0.27,
+  "substructure_search(benzene)": 1.109,
+  "substructure_search(benzene) n_total": 9650,
+  "matched_pairs(benzene,3)": 9.904,
+  "matched_pairs(benzene,3) n_total": 101410,
+  "matched_pairs(benzene,3) cached": 0.0,
+  "matched_pairs(benzene,3) cached n_total": 101410,
+  "compound_detail": 0.009,
+  "peak_rss_mb": 491.0
+ },
+ {
+  "rows": 50000,
+  "load_s": 0.27,
+  "substructure_search(benzene)": 6.003,
+  "substructure_search(benzene) n_total": 48529,
+  "matched_pairs(benzene,3)": 41.223,
+  "matched_pairs(benzene,3) n_total": 533445,
+  "matched_pairs(benzene,3) cached": 0.002,
+  "matched_pairs(benzene,3) cached n_total": 533445,
+  "compound_detail": 0.011,
+  "peak_rss_mb": 1184.0
+ },
+ {
+  "rows": 100000,
+  "load_s": 0.32,
+  "substructure_search(benzene)": 11.364,
+  "substructure_search(benzene) n_total": 97556,
+  "matched_pairs(benzene,3)": 76.907,
+  "matched_pairs(benzene,3) n_total": 1080536,
+  "matched_pairs(benzene,3) cached": 0.002,
+  "matched_pairs(benzene,3) cached n_total": 1080536,
+  "compound_detail": 0.015,
+  "peak_rss_mb": 1684.0
+ }
+]

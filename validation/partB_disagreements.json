@@ -1,0 +1,20 @@
+{
+ "db": "/var/folders/pc/65k66fpd65940gkc6sklbn3m0000gn/T/mmp_a1h83x_c/i.mmpdb",
+ "mmpdb_pairs": 239623,
+ "mine_pairs": 241141,
+ "both": 239623,
+ "mmpdb_only_by_cause": {},
+ "mine_only_by_cause": {
+  "involves an isotope-labelled compound": 1518
+ },
+ "compounds_with_salt": 0,
+ "compounds_total": 2205,
+ "excluding_salts": {
+  "mmpdb": 239623,
+  "mine": 241141,
+  "both": 239623,
+  "recall": 1.0,
+  "precision": 0.9937049278223115
+ },
+ "other_examples": []
+}

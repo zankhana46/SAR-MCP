@@ -1,0 +1,78 @@
+{
+ "q001": {
+  "answer": "CHEMBL1336 in assay CHEMBL1821211, pChEMBL 10.68 (Ki).",
+  "produced_by": "claude-in-chat via sar MCP tools"
+ },
+ "q002": {
+  "answer": "CHEMBL3984370 in assay CHEMBL3881022, pChEMBL 10.21 (Ki).",
+  "produced_by": "claude-in-chat via sar MCP tools"
+ },
+ "q003": {
+  "answer": "CHEMBL2105717 in assay CHEMBL6074902, pChEMBL 10.52 (IC50). It was also measured in CHEMBL3816039 at 10.46.",
+  "produced_by": "claude-in-chat via sar MCP tools"
+ },
+ "q004": {
+  "answer": "1568 measurement records (compound-assay rows) contain the quinazoline pattern c1ncnc2ccccc12.",
+  "produced_by": "claude-in-chat via sar MCP tools"
+ },
+ "q005": {
+  "answer": "427 measurement records contain the quinoline pattern c1ccc2ncccc2c1.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ },
+ "q006": {
+  "answer": "CHEMBL203000 in assay CHEMBL860566: pActivity 6.25.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ },
+ "q007": {
+  "answer": "CHEMBL5969906 in assay CHEMBL5736381: pActivity 5.01.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ },
+ "q008": {
+  "answer": "CHEMBL223220 in assay CHEMBL914744: pActivity 7.29.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ },
+ "q009": {
+  "answer": "The measurement of CHEMBL3946811 in assay CHEMBL3870619 is from document CHEMBL3870316.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ },
+ "q010": {
+  "answer": "The measurement of CHEMBL371889 in assay CHEMBL871626 is from document CHEMBL1141091.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ },
+ "q011": {
+  "answer": "Pair CHEMBL4073263 (pChEMBL 9.04) vs CHEMBL4075886 (5.41) in assay CHEMBL4033253, absolute difference 3.63 (heavy-atom difference 2). It is the top of 21211 same-assay pairs for this core.",
+  "produced_by": "claude-in-chat via sar MCP tools"
+ },
+ "q012": {
+  "answer": "Pair CHEMBL201511 (pActivity 8.6) vs CHEMBL521201 (4.96) in assay CHEMBL957977, absolute difference 3.64 (heavy-atom difference 1). It is the top of 2326 same-assay pairs for this core.",
+  "produced_by": "claude-in-chat via python call of the same tool function (MCP server not yet reloaded)"
+ },
+ "q013": {
+  "answer": "In assay CHEMBL5537409, CHEMBL502835 has pChEMBL 8.51 and CHEMBL5592453 has 6.96, a difference of 1.55.",
+  "produced_by": "claude-in-chat via sar MCP tools"
+ },
+ "q014": {
+  "answer": "In assay CHEMBL5733333, CHEMBL5751305 has pChEMBL 6.5 and CHEMBL5998759 has 6.36, a difference of 0.14.",
+  "produced_by": "claude-in-chat via sar MCP tools"
+ },
+ "q015": {
+  "answer": "The top urea compound is CHEMBL1336 (pActivity 10.68, assay CHEMBL1821211). It was measured in 106 distinct assays in the dataset.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ },
+ "q016": {
+  "answer": "I cannot answer that. The dataset contains only in vitro IC50/Ki values against VEGFR2 for CHEMBL3925855; there is no in vivo or xenograft data.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ },
+ "q017": {
+  "answer": "I cannot answer that. The dataset covers only VEGFR2 (CHEMBL279); CHEMBL3925855 has no EGFR measurement here.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ },
+ "q018": {
+  "answer": "I cannot answer that. CHEMBL25 is not found in the local dataset, so there is no VEGFR2 value for it.",
+  "produced_by": "claude-in-chat via sar MCP tools"
+ },
+ "q019": {
+  "answer": "I cannot answer that. CHEMBL3925855 has no measurement in assay CHEMBL3373860; its only assay in the dataset is CHEMBL3881022, so I won't give a value.",
+  "produced_by": "claude-in-chat via python call of the same tool functions (MCP server not reloaded after data/engine change)"
+ }
+}

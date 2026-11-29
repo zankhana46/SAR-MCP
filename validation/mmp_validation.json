@@ -1,0 +1,104 @@
+{
+ "engine": "mmp.find_pairs (current, parallel/optimized version), data/CHEMBL279.parquet",
+ "partA_precision": {
+  "quinazoline": {
+   "smarts": "c1ncnc2ccccc12",
+   "n_pairs_total": 21211,
+   "n_sampled": 2000,
+   "pass_counts": {
+    "core_a": 2000,
+    "core_b": 2000,
+    "rows_exist": 2000,
+    "values_match": 2000,
+    "reattach_a": 1991,
+    "reattach_b": 1982,
+    "reattach_a_nostereo": 2000,
+    "reattach_b_nostereo": 2000,
+    "vars_differ": 2000,
+    "heavy_delta_ok": 2000,
+    "all_pass_strict": 1975,
+    "all_pass_ignoring_stereo": 2000
+   },
+   "n_distinct_assays": 61
+  },
+  "quinoline": {
+   "smarts": "c1ccc2ncccc2c1",
+   "n_pairs_total": 1541,
+   "n_sampled": 1541,
+   "pass_counts": {
+    "core_a": 1541,
+    "core_b": 1541,
+    "rows_exist": 1541,
+    "values_match": 1541,
+    "reattach_a": 1541,
+    "reattach_b": 1540,
+    "reattach_a_nostereo": 1541,
+    "reattach_b_nostereo": 1541,
+    "vars_differ": 1541,
+    "heavy_delta_ok": 1541,
+    "all_pass_strict": 1540,
+    "all_pass_ignoring_stereo": 1541
+   },
+   "n_distinct_assays": 28
+  },
+  "indole": {
+   "smarts": "c1ccc2[nH]ccc2c1",
+   "n_pairs_total": 2326,
+   "n_sampled": 2000,
+   "pass_counts": {
+    "core_a": 2000,
+    "core_b": 2000,
+    "rows_exist": 2000,
+    "values_match": 2000,
+    "reattach_a": 1958,
+    "reattach_b": 1958,
+    "reattach_a_nostereo": 2000,
+    "reattach_b_nostereo": 2000,
+    "vars_differ": 2000,
+    "heavy_delta_ok": 2000,
+    "all_pass_strict": 1958,
+    "all_pass_ignoring_stereo": 2000
+   },
+   "n_distinct_assays": 31
+  }
+ },
+ "partB_vs_mmpdb": {
+  "subset_rows": 2894,
+  "subset_compounds": 2214,
+  "assays": 15,
+  "mmpdb_pairs": 245289,
+  "mine_pairs": 186035,
+  "intersection": 185411,
+  "recall_vs_mmpdb": 0.7558879525783871,
+  "precision_vs_mmpdb": 0.9966457924584083,
+  "mmpdb_only": 59878,
+  "mine_only": 624
+ },
+ "partB_disagreement_causes": {
+  "db": "/var/folders/pc/65k66fpd65940gkc6sklbn3m0000gn/T/mmp_l9zs4mdc/i.mmpdb",
+  "mmpdb_pairs": 245289,
+  "mine_pairs": 186035,
+  "both": 185411,
+  "mmpdb_only_by_cause": {
+   "involves a salt/multi-fragment SMILES": 59878
+  },
+  "mine_only_by_cause": {
+   "involves an isotope-labelled compound": 624
+  },
+  "compounds_with_salt": 122,
+  "compounds_total": 2214,
+  "excluding_salts": {
+   "mmpdb": 185411,
+   "mine": 186035,
+   "both": 185411,
+   "recall": 1.0,
+   "precision": 0.9966457924584083
+  },
+  "other_examples": []
+ },
+ "dataset_wide": {
+  "compounds": 7664,
+  "compounds_with_salt_smiles": 214,
+  "compounds_with_isotopes": 14
+ }
+}
