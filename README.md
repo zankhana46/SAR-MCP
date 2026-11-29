@@ -88,15 +88,17 @@ reads a project-level `.mcp.json` with the same block: copy `.mcp.json.example` 
 
 ## Tests and evals
 ```bash
-uv run --extra dev pytest -q                    # 18 tests (pairs, units, schema, cache, importer round trip, grader)
 uv run validation/mmp_bruteforce.py             # independent re-derivation of the matched pairs for the eval cores (~40 s)
 uv run evals/build_questions.py                 # regenerate 25 eval questions (ground truth from raw data)
 uv run evals/run_evals.py --answers evals/answers.json    # grade answers offline, free
 uv run --extra evals evals/run_evals.py --run --limit 3   # PAID: Claude answers via the tools, then grades
 uv run bench/scale.py 10000 50000 100000        # speed / memory on synthetic data
 ```
-Eval grading is deterministic string/number matching; unanswerable questions use a heuristic (decline
-language, no invented decimals), so read printed failures. Details and caveats: REPORT.md.
+Eval grading is deterministic string/number matching. Unanswerable questions (out-of-scope, missing data and
+four cross-assay traps) need decline or "different assays, not comparable" language, and fail on any decimal
+that is not grounded (not in the question, the dataset's value range, or a tool result), so a refusal that
+states the dataset scope passes while an invented value fails. Read printed failures. Details and caveats:
+REPORT.md.
 
 ## License
 Code: MIT (see `LICENSE`). ChEMBL data is not included and is CC BY-SA 3.0.

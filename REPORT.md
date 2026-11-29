@@ -134,10 +134,8 @@ and data work, not that a model behaves this way unprompted. An independent API-
   changes and reproduced the existing dataset's counts (10,122 rows, 7,608 compounds, 930 assays). Counts
   match; a row-by-row diff against the earlier file was not done.
 - **Independent LLM accuracy.** No paid-API run. 25/25 above is a tool-and-grader sanity result, not a benchmark.
-- **Interpretation questions.** Every multi-step question is a lookup plus a subtraction or count. None asks
-  the model to interpret ("which pair is an activity cliff and why?"). A small model-graded subset against
-  written rubrics, scored and reported separately from the deterministic set (its reliability differs), is the
-  next addition; it needs a paid model, so it is not built.
+- **What the eval does not test.** Questions cover lookup, counting, subtraction and cross-assay reasoning. None
+  asks the model for open-ended interpretation (for example, explaining an activity cliff).
 - **No R-group decomposition.** It is the most med-chem-native tool left out. Deferred on purpose to keep the
   server small; it is the obvious next tool.
 - **Cache fingerprint.** It hashes the whole parquet file. Fine at demo size, slow at a few hundred MB; size +
