@@ -45,6 +45,8 @@ def _meas(r) -> dict:
 
 
 def _query(smarts: str):
+    if not smarts.strip():
+        raise ValueError("SMARTS is empty")
     if len(smarts) > MAX_SMARTS_LEN:
         raise ValueError(f"SMARTS longer than {MAX_SMARTS_LEN} characters")
     q = Chem.MolFromSmarts(smarts)
@@ -75,7 +77,9 @@ def matched_pairs(smarts_core: str, max_heavy_atom_delta: int = 3) -> dict:
     bond cut). Pairs are WITHIN a single assay_id only; cross-assay deltas are never
     produced. delta_pactivity = b - a. Returns {n_total, pairs} (top-|delta| capped)."""
     _query(smarts_core)  # validates the SMARTS and its length
-    pairs = find_pairs(df(), smarts_core, max(max_heavy_atom_delta, 0), mol)
+    if max_heavy_atom_delta < 0:
+        raise ValueError("max_heavy_atom_delta must be >= 0")
+    pairs = find_pairs(df(), smarts_core, max_heavy_atom_delta, mol)
     return {"n_total": len(pairs), "pairs": pairs[:MAX_PAIRS]}
 
 

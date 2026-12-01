@@ -151,3 +151,14 @@ def test_import_csv_units_censoring_and_standardize():
     assert math.isclose(got.loc["a", "pactivity"], 6.0)         # 1 uM -> pActivity 6
     assert math.isclose(got.loc["b", "pactivity"], 9.0)         # 1 nM -> pActivity 9
     assert drops["censored/inexact relation (not '=')"] == 1 and drops["unparseable SMILES"] == 1
+
+
+def test_empty_smarts_and_negative_delta_raise():
+    import pytest
+    import server
+    with pytest.raises(ValueError):
+        server.substructure_search(smarts="  ")
+    with pytest.raises(ValueError):
+        server.matched_pairs(smarts_core="")
+    with pytest.raises(ValueError):
+        server.matched_pairs(smarts_core="c1ccccc1", max_heavy_atom_delta=-1)

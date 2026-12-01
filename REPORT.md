@@ -61,7 +61,7 @@ q011/q012) is the same in both. This removes the circularity of taking the eval 
 the search was re-done, not just the arithmetic. It does not test the rule itself: both finders use the same
 definition (single cut), so ring changes and multi-cut transformations are missing from both.
 
-## 3. Data-pipeline checks (`tests/`, 18 tests, all passing)
+## 3. Data-pipeline checks (`tests/`, 19 tests, all passing)
 - **CSV importer round trip** (3,000 real rows exported as a messy CSV: mixed nM/uM/pM units, 5% salts,
   60 censored rows, 40 invalid SMILES, 30 other endpoints). Every injected bad row was dropped with exact
   counts; 3,000/3,000 real rows survived; worst pActivity difference after the unit round trip **0.0055**

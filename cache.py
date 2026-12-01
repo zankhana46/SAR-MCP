@@ -9,7 +9,7 @@ from pathlib import Path
 CACHE_DIR = Path(os.environ.get("SAR_CACHE_DIR", Path(__file__).parent / ".cache"))
 
 
-CACHE_VERSION = "6"  # bump when a tool output format or logic changes (v6: dataset_overview added)
+CACHE_VERSION = "7"  # bump when a tool output format or logic changes (v7: empty SMARTS and negative delta now error)
 
 
 def args_hash(args: dict, fingerprint: str = "") -> str:
